@@ -14,7 +14,8 @@
     "lint": "tsc --noEmit",
     "electron:dev": "cross-env NODE_ENV=development electron .",
     "electron:pack": "npm run build && electron-builder --dir",
-    "electron:dist": "npm run build && electron-builder --win nsis"
+    "electron:dist": "npm run build && electron-builder --win nsis",
+    "electron:dist:appx": "npm run build && electron-builder --win appx --x64"
   },
   "build": {
     "appId": "com.mouain.supervisor",
@@ -53,12 +54,7 @@
         }
       ],
       "icon": "public/icon.ico",
-      "requestedExecutionLevel": "asInvoker",
-      "signtoolOptions": {
-        "certificateFile": "certs/mouain-codesign.pfx",
-        "certificatePassword": "MouainEdu@2026",
-        "publisherName": "المعين للإدارة التربوية"
-      }
+      "requestedExecutionLevel": "asInvoker"
     },
     "nsis": {
       "oneClick": false,
@@ -68,6 +64,15 @@
       "createStartMenuShortcut": true,
       "shortcutName": "الإدارة التربوية",
       "runAfterFinish": true
+    },
+    "appx": {
+      "displayName": "الإدارة التربوية",
+      "languages": [
+        "ar-MA",
+        "fr-FR",
+        "en-US"
+      ],
+      "minVersion": "10.0.17763.0"
     }
   },
   "dependencies": {
