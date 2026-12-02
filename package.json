@@ -53,12 +53,7 @@
         }
       ],
       "icon": "public/icon.ico",
-      "requestedExecutionLevel": "asInvoker",
-      "signtoolOptions": {
-        "certificateFile": "certs/mouain-codesign.pfx",
-        "certificatePassword": "MouainEdu@2026",
-        "publisherName": "المعين للإدارة التربوية"
-      }
+      "requestedExecutionLevel": "asInvoker"
     },
     "nsis": {
       "oneClick": false,
