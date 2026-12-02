@@ -1,0 +1,20 @@
+appId: com.mouain.supervisor.test
+productName: Mouain Client Test
+directories:
+  output: 'C:\Users\laara\Downloads\Mouain Client Test Installer'
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: public/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: false
+  shortcutName: Mouain Client Test

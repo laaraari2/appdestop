@@ -1,0 +1,6 @@
+{
+  "name": "الإدارة التربوية",
+  "description": "لوحة تحكم شاملة لتدبير شؤون التلاميذ، الغياب، الملفات المدرسية، وحساب النقط ولوائح مسار لفائدة الحراسة العامة للخارجية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

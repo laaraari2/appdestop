@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:"
+    />
+    <title>Mouain License Manager</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">إدارة التراخيص دون اتصال</div>
+        <h1>Mouain License Manager</h1>
+        <p>إصدار ومتابعة تراخيص برنامج الإدارة التربوية</p>
+      </div>
+      <div class="security-status" id="securityStatus">جارٍ فحص التشفير...</div>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="ملخص التراخيص">
+        <article class="summary-card">
+          <span>العملاء</span>
+          <strong id="customerCount">—</strong>
+        </article>
+        <article class="summary-card">
+          <span>التراخيص النشطة</span>
+          <strong id="activeCount">—</strong>
+        </article>
+        <article class="summary-card">
+          <span>تنتهي خلال 30 يوماً</span>
+          <strong id="expiringCount">—</strong>
+        </article>
+        <article class="summary-card">
+          <span>سجل العمليات</span>
+          <strong id="eventCount">—</strong>
+        </article>
+      </section>
+
+      <section class="panel key-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>مفاتيح التوقيع</h2>
+            <p>المفاتيح الخاصة مشفرة بـ Windows DPAPI ولا تغادر هذا المدير.</p>
+          </div>
+          <span class="pill">Ed25519</span>
+        </div>
+        <div class="key-grid">
+          <div class="key-card">
+            <h3>توقيع التراخيص</h3>
+            <code id="licensePublicKey">...</code>
+            <button type="button" class="button button-muted" data-export-public="license">
+              تصدير المفتاح العام
+            </button>
+          </div>
+          <div class="key-card">
+            <h3>توقيع تحديثات البرنامج</h3>
+            <code id="updatePublicKey">...</code>
+            <button type="button" class="button button-muted" data-export-public="update">
+              تصدير المفتاح العام
+            </button>
+          </div>
+        </div>
+        <div class="inline-tools">
+          <label>
+            نوع المفتاح
+            <select id="keyPurpose">
+              <option value="license">مفتاح التراخيص</option>
+              <option value="update">مفتاح التحديثات</option>
+            </select>
+          </label>
+          <label class="grow">
+            عبارة مرور النسخة الاحتياطية (12 حرفاً على الأقل)
+            <input id="keyPassphrase" type="password" minlength="12" autocomplete="new-password" />
+          </label>
+          <button type="button" id="exportKeyBackup" class="button button-primary">نسخ احتياطي للمفتاح</button>
+          <button type="button" id="restoreKeyBackup" class="button button-muted">استعادة المفتاح</button>
+        </div>
+        <p class="hint">
+          احتفظ بنسخة مشفرة من كل مفتاح في مكان آمن خارج هذا الحاسوب. لاستعادة جهاز جديد، استعد
+          المفتاح أولاً ثم قاعدة البيانات. لا تستبدل مفتاحاً مختلفاً؛ التوقيعات القديمة تعتمد المفتاح
+          العام الأصلي.
+        </p>
+      </section>
+
+      <section class="panel" style="border: 2px solid #0070c0; background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%); margin-bottom: 24px;">
+        <div class="panel-heading">
+          <div>
+            <h2 style="color: #0070c0;">⚡ توليد كود التفعيل السريع (Hardware Auto-Lock)</h2>
+            <p>يتم توليد كود فوري ترسله للعميل دون الحاجة لمعرفة معرّف جهازه مسبقاً. يقوم البرنامج بقفل الكود تلقائياً على حاسوب العميل عند أول إدخال.</p>
+          </div>
+          <span class="pill" style="background: #0070c0; color: #fff;">Auto Hardware Lock</span>
+        </div>
+        <div class="form-grid" style="align-items: flex-end;">
+          <label>
+            نوع وباقة التفعيل
+            <select id="quickPlanSelect" style="font-weight: bold;">
+              <option value="1">تجربة مرة واحدة (جلسة واحدة)</option>
+              <option value="3">تجربة 3 أيام</option>
+              <option value="7">تجربة 7 أيام</option>
+              <option value="M">اشتراك شهري (30 يوماً)</option>
+              <option value="Y" selected>اشتراك سنوي (سنة كاملة - 365 يوماً)</option>
+              <option value="L">ترخيص دائم مدى الحياة (غير محدود)</option>
+            </select>
+          </label>
+          <label>
+            اسم المؤسسة أو العميل (اختياري للتوثيق)
+            <input id="quickInstitutionInput" placeholder="مثال: ثانوية ابن خلدون" />
+          </label>
+          <button type="button" id="btnGenerateQuickCode" class="button button-primary" style="height: 40px; font-weight: bold; background: #0070c0;">
+            ⚡ توليد كود التفعيل الآن
+          </button>
+        </div>
+
+        <div id="quickCodeResultBox" style="display: none; margin-top: 16px; padding: 14px; background: #e6f4ea; border: 1px solid #34a853; border-radius: 6px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <div>
+              <span style="font-size: 12px; font-weight: bold; color: #137333;">كود التفعيل الجاهز للإرسال للعميل:</span>
+              <div id="quickGeneratedCode" style="font-family: monospace; font-size: 18px; font-weight: 900; color: #0d652d; letter-spacing: 1px; margin-top: 4px; user-select: all;">
+                EDU-Y-XXXX-XXXX-XXXX-XXXX-XXXX
+              </div>
+              <div id="quickPlanDesc" style="font-size: 11px; color: #1e4620; margin-top: 2px;"></div>
+            </div>
+            <button type="button" id="btnCopyQuickCode" class="button button-primary" style="background: #1e8e3e;">
+              📋 نسخ الكود للواتساب
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>إصدار ترخيص جديد</h2>
+              <p>يُحفظ العميل والترخيص وسجل الإصدار في قاعدة مستقلة ومشفرة.</p>
+            </div>
+          </div>
+          <form id="licenseForm" class="form-grid">
+            <label>
+              اسم المؤسسة
+              <input name="institution" maxlength="256" required />
+            </label>
+            <label>
+              اسم المسؤول
+              <input name="responsible" maxlength="128" required />
+            </label>
+            <label>
+              الهاتف أو البريد
+              <input name="contact" maxlength="256" />
+            </label>
+            <label>
+              Hardware ID
+              <input name="deviceId" maxlength="256" dir="ltr" required />
+            </label>
+            <label>
+              نوع الاشتراك
+              <select name="plan" id="planSelect">
+                <option value="trial">تجريبي</option>
+                <option value="monthly">شهري</option>
+                <option value="annual">سنوي</option>
+                <option value="lifetime">دائم</option>
+              </select>
+            </label>
+            <label id="trialDurationField">
+              مدة التجربة
+              <select name="durationDays">
+                <option value="1">يوم واحد</option>
+                <option value="3">3 أيام</option>
+                <option value="7" selected>7 أيام</option>
+                <option value="15">15 يوماً</option>
+              </select>
+            </label>
+            <label>
+              بداية الترخيص (اختياري)
+              <input name="startsAt" type="date" />
+            </label>
+            <label>
+              عدد الأجهزة المسموح بها (إصدار المرحلة الحالية)
+              <input name="maxDevices" type="number" min="1" max="1" value="1" required />
+            </label>
+            <label>
+              مصدر العميل
+              <select name="source" id="sourceSelect">
+                <option value="new">عميل جديد</option>
+                <option value="legacy">ترحيل عميل قديم بعد موافقة</option>
+              </select>
+            </label>
+            <label id="migrationReasonField" class="full-width hidden">
+              سبب الترحيل / إثبات الشراء أو الموافقة
+              <textarea name="migrationReason" rows="2"></textarea>
+            </label>
+            <button type="submit" class="button button-primary full-width">
+              إصدار ملف LICENSE موقع
+            </button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>النسخ الاحتياطية</h2>
+              <p>قاعدة البيانات مشفرة محلياً؛ النسخة المحمولة محمية بعبارة مرور.</p>
+            </div>
+          </div>
+          <div class="backup-box">
+            <label>
+              عبارة مرور قاعدة البيانات (12 حرفاً على الأقل)
+              <input id="databasePassphrase" type="password" minlength="12" autocomplete="new-password" />
+            </label>
+            <div class="button-row">
+              <button type="button" id="backupDatabase" class="button button-primary">
+                إنشاء نسخة مشفرة
+              </button>
+              <button type="button" id="restoreDatabase" class="button button-danger">
+                استعادة نسخة
+              </button>
+            </div>
+            <p class="hint">
+              الاستعادة تنشئ أولاً نسخة تلقائية من قاعدة المدير الحالية. بيانات المدارس لا توجد في قاعدة
+              مدير التراخيص.
+            </p>
+          </div>
+          <div class="audit-box">
+            <h3>أحدث العمليات</h3>
+            <ol id="eventList" class="event-list"></ol>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading list-heading">
+          <div>
+            <h2>العملاء والتراخيص</h2>
+            <p>حدد ترخيصاً لتجديده أو تغيير حالته. عمليات التجديد مسجلة ومتسلسلة.</p>
+          </div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="بحث باسم المؤسسة أو HWID..." />
+            <select id="statusFilter">
+              <option value="all">كل الحالات</option>
+              <option value="active">نشط</option>
+              <option value="expiring-7">ينتهي خلال 7 أيام</option>
+              <option value="expiring-15">ينتهي خلال 15 يوماً</option>
+              <option value="expiring-30">ينتهي خلال 30 يوماً</option>
+              <option value="expired">منتهٍ</option>
+              <option value="suspended">موقوف</option>
+              <option value="cancelled">ملغى</option>
+            </select>
+            <button type="button" id="exportCustomers" class="button button-muted">
+              تصدير CSV
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المؤسسة / المسؤول</th>
+                <th>الترخيص / الجهاز</th>
+                <th>الباقة</th>
+                <th>الانتهاء</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="licenseRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

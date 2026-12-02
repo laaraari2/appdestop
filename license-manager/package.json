@@ -1,0 +1,57 @@
+{
+  "name": "mouain-license-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mouain offline license administration desktop application",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "pack": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^45.3.4",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0"
+  },
+  "build": {
+    "appId": "com.mouain.licensemanager",
+    "productName": "Mouain License Manager",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!release/**/*",
+      "!tests/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../electron/licenseProtocol.cjs",
+        "to": "licenseProtocol.cjs"
+      },
+      {
+        "from": "../electron/activationCode.cjs",
+        "to": "activationCode.cjs"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "../public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mouain License Manager"
+    }
+  }
+}

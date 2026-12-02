@@ -1,0 +1,53 @@
+node_modules/
+**/node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+# Secrets and signing certificates
+
+
+*.pfx
+*.p12
+*.key
+
+# Build outputs
+release/
+**/release/
+license-manager/release/
+
+# Temporary files
+scratch/
+*.zip
+err.txt
+
+# Generated build files
+dist/
+**/dist/
+build/
+**/build/
+release/
+**/release/
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Logs and temporary files
+*.log
+err.txt
+scratch/
+*.zip
+
+# Signing certificates
+*.pfx
+*.p12
+*.key
+
+# Local certificates directory
+certs/
+Add-Content .gitignore "`n*.exe"
+*.exe

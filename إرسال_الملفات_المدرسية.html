@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>إرسال الملفات المدرسية</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap');
+    
+    @page {
+      size: A4 portrait;
+      margin: 12mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', Tahoma, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #000000;
+      direction: rtl;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .document-frame {
+      border: 1.5px solid #000000;
+      padding: 24px 28px;
+      min-height: 268mm;
+      max-height: 272mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .header-right {
+      text-align: right;
+      line-height: 1.35;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .header-right .kingdom {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .header-right .school-name {
+      font-size: 14.5px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .header-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-left {
+      text-align: left;
+      direction: ltr;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding-top: 4px;
+    }
+
+    .divider-line {
+      border-bottom: 1.5px solid #000000;
+      width: 100%;
+      margin: 8px 0 16px 0;
+    }
+
+    .centered-transmission-block {
+      text-align: center;
+      margin: 10px auto 18px auto;
+      line-height: 1.8;
+    }
+
+    .centered-transmission-block .line {
+      font-size: 15.5px;
+      margin-bottom: 4px;
+      font-weight: 900;
+    }
+
+    .numbers-above-subject {
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .subject-section {
+      margin-bottom: 8px;
+    }
+
+    .subject-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .greeting {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .body-text {
+      text-align: justify;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid #000000;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    th {
+      border: 1px solid #000000;
+      background-color: #D9E1F2 !important;
+      padding: 8px 4px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    td {
+      border: 1px solid #000000;
+      padding: 7px 4px;
+      font-size: 13px;
+      height: 32px;
+    }
+
+    .closing-text {
+      text-align: right;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 10px;
+      margin-bottom: 24px;
+    }
+
+    .signature-section {
+      text-align: left;
+      direction: ltr;
+      padding-left: 20px;
+      padding-bottom: 30px;
+    }
+
+    .signature-title {
+      font-size: 14px;
+      font-weight: 800;
+      direction: rtl;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="document-frame">
+    <div>
+      <div class="header">
+        <div class="header-right">
+          <div class="kingdom">المملكة المغربية</div>
+          <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
+          <div>الأكاديمية الجهوية للتربية والتكوين جهة : الدار البيضاء - سطات</div>
+          <div>المديرية الإقليمية : إقليم: الرباط</div>
+          <div class="school-name">ثانوية الفرح</div>
+        </div>
+
+        <div class="header-center">
+          <svg width="64" height="64" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="45" stroke="#000" stroke-width="2"/>
+            <path d="M50 15 L58 35 L80 35 L62 48 L69 70 L50 56 L31 70 L38 48 L20 35 L42 35 Z" fill="#b91c1c"/>
+            <circle cx="50" cy="50" r="10" fill="#15803d"/>
+          </svg>
+        </div>
+
+        <div class="header-left">
+          في : 21/11/2026
+        </div>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <div class="centered-transmission-block">
+        <div class="line">من السيد مدير : ثانوية الفرح</div>
+        <div class="line">إلى السيد(ة) مدير(ة) : ثانوية علال الفاسي</div>
+        <div class="line" style="font-size: 14.5px; margin-top: 2px;">تحت إشراف السيد المدير الإقليمي لمديرية مراكش</div>
+      </div>
+
+      <div class="numbers-above-subject">
+        <div>إرسال رقم : 172/2026</div>
+        <div>رقم الإرسال : ....................</div>
+      </div>
+
+      <div class="subject-section">
+        <div class="subject-title">الموضوع: إرسال الملفات المدرسية .</div>
+        <div class="greeting">سلام تام بوجود مولانا الإمام ،</div>
+      </div>
+
+      <div class="body-text">
+        وبعد، يشرفني أن أبعث إليكم بالملف المدرسي الكامل للتلميذ(ة) المبين(ة) بياناته(ا) أسفله، وذلك قصد استكمال الإجراءات الإدارية والتربوية اللازمة.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 25%;">ملاحظات</th>
+            <th style="width: 18%;">المستوى</th>
+            <th style="width: 18%;">رقم مسار</th>
+            <th style="width: 27%;">الاسم الكامل</th>
+            <th style="width: 12%;">ر.ت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td></td>
+            <td style="font-weight: 600;">3APIC-1</td>
+            <td style="font-weight: 600;">11</td>
+            <td style="font-weight: 700;">بنحمادي علي</td>
+            <td style="font-weight: 700;">1</td>
+          </tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div class="closing-text">
+        وتفضلوا بقبول فائق عبارات التقدير والاحترام.
+      </div>
+    </div>
+
+    <div class="signature-section">
+      <div class="signature-title">إمضاء وخاتم مدير المؤسسة</div>
+      <div style="height: 45px;"></div>
+    </div>
+  </div>
+
+</body>
+</html>

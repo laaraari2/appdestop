@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* Offline local fonts for 100% disconnected standalone desktop execution */
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Cairo-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Cairo-SemiBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Cairo-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/Cairo-ExtraBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Tajawal-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Tajawal-Medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Tajawal-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/Tajawal-ExtraBold.ttf') format('truetype');
+}
+
+@layer base {
+  body {
+    font-family: 'Cairo', 'Tajawal', 'Tahoma', 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    background-color: #d4d0c8;
+  }
+}
+
+/* Authentic Excel/VBA patterned terracotta sidebar texture matching the reference */
+.sidebar-terracotta-pattern {
+  background-color: #a4463f;
+  background-image:
+    radial-gradient(#7e2822 1px, transparent 1px),
+    radial-gradient(#c6675e 1px, #a4463f 1px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+/* Authentic Excel/VBA golden yellow subtle dot pattern matching the center canvas */
+.center-gold-pattern {
+  background-color: #fccb05;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* Classic 3D embossed beveled white/silver dashboard button */
+.classic-bevel-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 48%, #e2e4e8 100%);
+  border: 2px solid #2b2b2b;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.14),
+    2px 3px 5px rgba(0, 0, 0, 0.35);
+  color: #111111;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.classic-bevel-btn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 45%, #dbeafe 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 1),
+    inset 0 -3px 4px rgba(30, 64, 175, 0.14),
+    2px 5px 8px rgba(0, 0, 0, 0.42);
+}
+
+.classic-bevel-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.22),
+    1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Oval Massar import button matching the screenshot */
+.massar-oval-btn {
+  background: radial-gradient(ellipse at 50% 35%, #f5fbff 0%, #e4f3fa 65%, #cfe7f3 100%);
+  border: 3px solid #6b7280;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 4px 8px rgba(255, 255, 255, 0.95),
+    inset 0 -5px 10px rgba(71, 85, 105, 0.18),
+    3px 5px 8px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.massar-oval-btn:hover {
+  transform: scale(1.025);
+  box-shadow:
+    inset 0 4px 8px rgba(255, 255, 255, 1),
+    inset 0 -5px 10px rgba(2, 132, 199, 0.22),
+    4px 7px 14px rgba(0, 0, 0, 0.32);
+}
+
+.massar-oval-btn:active {
+  transform: scale(0.99);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.has-print-preview > *:not(#print-preview-portal) {
+    display: none !important;
+  }
+  #print-preview-portal,
+  #print-preview-portal > div {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .print-preview-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-area {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .overflow-x-auto,
+  .overflow-y-auto,
+  .overflow-auto {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  .sticky {
+    position: static !important;
+    box-shadow: none !important;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}
